@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TechStore MTY: catálogo digital de tecnología, periféricos, audio y accesorios.">
+  <title>TechStore MTY | Tecnología para tu día a día</title>
+  <style>
+    :root{
+      --navy:#071a33;--navy2:#0c2b50;--blue:#1267b1;--cyan:#25b9d2;
+      --gold:#f2b84b;--ink:#172337;--muted:#64748b;--paper:#f4f7fb;
+      --white:#fff;--line:#dce5ef;--shadow:0 14px 36px rgba(7,26,51,.12);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:86px}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+    a{color:inherit}
+    img{display:block;max-width:100%}
+    button,input,select,textarea{font:inherit}
+    .container{width:min(1160px,92%);margin:auto}
+    .topbar{background:#041225;color:#dce9f7;font-size:.84rem;padding:8px 0}
+    .topbar .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    header{position:sticky;top:0;z-index:50;background:rgba(7,26,51,.97);backdrop-filter:blur(10px);box-shadow:0 4px 20px #00152b22}
+    .nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:white;font-weight:800;letter-spacing:.3px;font-size:1.15rem}
+    .brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:white;font-size:1.25rem}
+    .brand span small{display:block;color:#a9c2dd;font-size:.67rem;font-weight:500;letter-spacing:1.5px}
+    .nav-links{display:flex;gap:22px;align-items:center}
+    .nav-links a{color:#e7f0fb;text-decoration:none;font-size:.91rem;font-weight:600}
+    .nav-links a:hover{color:var(--gold)}
+    .menu-btn{display:none;background:none;color:white;border:1px solid #ffffff55;border-radius:10px;padding:8px 12px;cursor:pointer}
+    .hero{background:radial-gradient(circle at 78% 25%,#1b5b8c 0,transparent 32%),linear-gradient(120deg,#06172d,#0d3761 68%,#07546e);color:white;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:76px 0 82px}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;color:#ffcf71;font-weight:800;letter-spacing:1.7px;text-transform:uppercase;font-size:.76rem}
+    h1{font-size:clamp(2.5rem,5vw,4.55rem);line-height:1.06;margin:18px 0}
+    .hero p{max-width:580px;color:#d8e7f6;font-size:1.08rem}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}
+    .btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 21px;text-decoration:none;font-weight:800;cursor:pointer;transition:.2s}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+    .btn-gold{background:var(--gold);color:#172337}
+    .btn-outline{border:1px solid #ffffff88;color:white;background:#ffffff0c}
+    .hero-visual{position:relative}
+    .hero-visual img{width:100%;height:390px;object-fit:cover;border-radius:28px;border:1px solid #ffffff40;box-shadow:0 28px 60px #00152b66}
+    .floating-note{position:absolute;left:-20px;bottom:24px;background:white;color:var(--ink);padding:14px 18px;border-radius:15px;box-shadow:var(--shadow);font-weight:800}
+    .floating-note small{display:block;color:var(--muted);font-weight:500}
+    section{padding:76px 0}
+    .section-head{text-align:center;max-width:720px;margin:0 auto 34px}
+    .section-head .eyebrow{color:var(--blue)}
+    h2{font-size:clamp(1.8rem,3vw,2.55rem);line-height:1.15;color:var(--navy);margin:10px 0}
+    .section-head p{color:var(--muted);margin:10px 0}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+    .about-photo img{height:370px;width:100%;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .about-copy p{color:#526176}
+    .feature-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+    .feature{background:white;border:1px solid var(--line);padding:15px;border-radius:14px}
+    .feature b{display:block;color:var(--navy)}
+    .feature span{font-size:.9rem;color:var(--muted)}
+    .categories{background:#eaf1f8}
+    .category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .category-card{background:white;border:1px solid var(--line);padding:24px 18px;border-radius:var(--radius);text-align:center;box-shadow:0 8px 20px #0c2b500a}
+    .category-icon{width:56px;height:56px;margin:0 auto 13px;border-radius:17px;background:#e5f6fa;color:#087a9a;display:grid;place-items:center;font-size:1.65rem}
+    .category-card h3{margin:5px 0;color:var(--navy)}
+    .category-card p{font-size:.9rem;color:var(--muted);margin:0}
+    .catalog-tools{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+    .search-box{flex:1;min-width:220px;position:relative}
+    .search-box input{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:white;outline:none}
+    .search-box input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1267b11c}
+    .catalog-tools select{padding:12px 15px;border:1px solid var(--line);border-radius:12px;background:white;min-width:190px}
+    .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .product{background:white;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 24px #0c2b500c;display:flex;flex-direction:column}
+    .product img{height:220px;width:100%;object-fit:cover;background:#e7edf4}
+    .product-body{padding:19px;display:flex;flex-direction:column;flex:1}
+    .tag{display:inline-block;background:#e9f5fb;color:#1267a5;border-radius:999px;padding:4px 10px;font-size:.75rem;font-weight:800;align-self:flex-start}
+    .product h3{margin:12px 0 5px;color:var(--navy)}
+    .product p{margin:0 0 17px;color:var(--muted);font-size:.93rem;flex:1}
+    .product .btn{align-self:flex-start;padding:9px 16px;font-size:.88rem}
+    .empty{display:none;text-align:center;color:var(--muted);padding:30px;background:white;border-radius:14px}
+    .database{background:var(--navy);color:white}
+    .database h2{color:white}
+    .database .section-head p{color:#c4d5e7}
+    .table-wrap{overflow-x:auto;background:white;border-radius:15px;box-shadow:var(--shadow)}
+    table{width:100%;border-collapse:collapse;color:var(--ink);min-width:650px}
+    th,td{text-align:left;padding:14px 17px;border-bottom:1px solid var(--line)}
+    th{background:#e9f1f8;color:var(--navy);font-size:.88rem}
+    td{font-size:.91rem}
+    tr:last-child td{border-bottom:0}
+    .note{color:#c4d5e7;font-size:.85rem;margin:13px 2px 0}
+    .media-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .video-card{background:white;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 24px #0c2b500c}
+    .video-frame{aspect-ratio:16/9;background:#071a33}
+    .video-frame iframe{width:100%;height:100%;border:0}
+    .video-copy{padding:17px 19px}
+    .video-copy h3{margin:0 0 5px;color:var(--navy)}
+    .video-copy p{margin:0;color:var(--muted);font-size:.9rem}
+    .resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .resource{background:white;border:1px solid var(--line);border-radius:15px;padding:21px}
+    .resource h3{margin:0 0 8px;color:var(--navy)}
+    .resource p{color:var(--muted);font-size:.91rem}
+    .resource a{color:var(--blue);font-weight:800;text-decoration:none}
+    .glossary{background:#eaf1f8}
+    .glossary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .term{background:white;padding:17px;border-radius:13px;border:1px solid var(--line)}
+    .term b{color:var(--navy)}
+    .term p{margin:5px 0 0;color:var(--muted);font-size:.9rem}
+    .contact-box{background:linear-gradient(120deg,#0b2d50,#1267a5);color:white;border-radius:24px;padding:34px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+    .contact-box h2{color:white;margin:0 0 8px}
+    .contact-box p{margin:0;color:#d4e5f5}
+    footer{background:#041225;color:#b7c8da;padding:32px 0}
+    .footer-grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+    footer strong{color:white}
+    .footer-links{display:flex;gap:17px;flex-wrap:wrap}
+    .footer-links a{color:#d6e4f2;text-decoration:none;font-size:.88rem}
+    .modal{display:none;position:fixed;inset:0;background:#03101dcc;z-index:100;align-items:center;justify-content:center;padding:20px}
+    .modal.show{display:flex}
+    .modal-card{width:min(520px,100%);background:white;border-radius:20px;padding:26px;position:relative;box-shadow:0 25px 80px #0006}
+    .modal-card h3{margin:0 35px 10px 0;color:var(--navy);font-size:1.45rem}
+    .modal-card p{color:#536276}
+    .close{position:absolute;right:17px;top:13px;border:0;background:#edf2f7;border-radius:50%;width:35px;height:35px;cursor:pointer;font-size:1.2rem}
+    .to-top{position:fixed;right:18px;bottom:18px;border:0;background:var(--gold);color:var(--navy);width:44px;height:44px;border-radius:50%;font-size:1.2rem;font-weight:900;cursor:pointer;box-shadow:var(--shadow);display:none}
+    .to-top.visible{display:block}
+    .smallprint{font-size:.8rem;color:var(--muted)}
+    @media(max-width:850px){
+      .nav-links{display:none;position:absolute;left:0;right:0;top:72px;background:var(--navy);padding:18px 4%;flex-direction:column;align-items:flex-start}
+      .nav-links.open{display:flex}.menu-btn{display:block}
+      .hero-grid,.about-grid{grid-template-columns:1fr}
+      .hero-grid{padding:58px 0}.hero-visual img{height:310px}
+      .category-grid{grid-template-columns:repeat(2,1fr)}
+      .product-grid{grid-template-columns:repeat(2,1fr)}
+      .glossary-grid{grid-template-columns:repeat(2,1fr)}
+      .resource-grid{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:580px){
+      section{padding:56px 0}.hero-grid{gap:28px}
+      .hero-visual img{height:245px}.floating-note{left:10px;bottom:10px}
+      .category-grid,.product-grid,.media-grid,.glossary-grid,.resource-grid{grid-template-columns:1fr}
+      .feature-list{grid-template-columns:1fr}
+      .contact-box{grid-template-columns:1fr;padding:25px}
+      .topbar .container{justify-content:center;text-align:center}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container"><span>TechStore MTY · Catálogo digital de tecnología</span><span>Monterrey, Nuevo León, México</span></div>
+  </div>
+  <header>
+    <nav class="nav container" aria-label="Navegación principal">
+      <a class="brand" href="#inicio"><span class="brand-mark">T</span><span>TECHSTORE MTY<small>TECNOLOGÍA A TU ALCANCE</small></span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">☰ Menú</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#inicio">Inicio</a><a href="#nosotros">Nosotros</a><a href="#categorias">Categorías</a>
+        <a href="#catalogo">Catálogo</a><a href="#recursos">Videos</a><a href="#glosario">Glosario</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">● Innovación · Conectividad · Productividad</span>
+          <h1>La tecnología que impulsa tus ideas.</h1>
+          <p>Explora un catálogo digital de productos tecnológicos pensado para estudiantes, profesionales y personas que buscan herramientas útiles para su día a día.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#catalogo">Explorar catálogo ↗</a>
+            <a class="btn btn-outline" href="#nosotros">Conocer el proyecto</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1100&q=85" alt="Equipo y dispositivos electrónicos sobre un escritorio" loading="eager">
+          <div class="floating-note">Un espacio para la tecnología<small>Catálogo digital TechStore MTY</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="nosotros">
+      <div class="container about-grid">
+        <div class="about-photo">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=85" alt="Equipo de trabajo colaborando con computadoras" loading="lazy">
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">Sobre el proyecto</span>
+          <h2>Un catálogo digital claro y fácil de explorar</h2>
+          <p>TechStore MTY es un proyecto académico de tienda digital enfocado en organizar y presentar productos tecnológicos. Su página reúne información por categorías para que el visitante pueda conocer distintas opciones desde un mismo sitio.</p>
+          <p>El propósito del repositorio es mostrar cómo se estructura un sitio web: navegación, contenido, recursos audiovisuales, fichas de productos y una tabla organizada de registros.</p>
+          <div class="feature-list">
+            <div class="feature"><b>Información organizada</b><span>Productos agrupados por tipo.</span></div>
+            <div class="feature"><b>Navegación sencilla</b><span>Secciones accesibles desde el menú.</span></div>
+            <div class="feature"><b>Contenido multimedia</b><span>Fotografías y videos relacionados.</span></div>
+            <div class="feature"><b>Diseño adaptable</b><span>Visualización en móvil y computadora.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="categories" id="categorias">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Explora por tipo</span><h2>Categorías principales</h2><p>La clasificación permite encontrar con mayor facilidad los productos de cada área tecnológica.</p></div>
+        <div class="category-grid">
+          <article class="category-card"><div class="category-icon">🎧</div><h3>Audio</h3><p>Audífonos, micrófonos y accesorios de sonido.</p></article>
+          <article class="category-card"><div class="category-icon">⌨️</div><h3>Periféricos</h3><p>Teclados, mouse y herramientas de control.</p></article>
+          <article class="category-card"><div class="category-icon">💾</div><h3>Almacenamiento</h3><p>Unidades y soluciones para guardar archivos.</p></article>
+          <article class="category-card"><div class="category-icon">🔌</div><h3>Accesorios</h3><p>Conectividad, adaptadores y complementos.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogo">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Selección de productos</span><h2>Catálogo TechStore MTY</h2><p>Consulta las fichas informativas y utiliza el buscador o el filtro para localizar productos.</p></div>
+        <div class="catalog-tools">
+          <div class="search-box"><input id="searchInput" type="search" placeholder="Buscar producto o característica..." aria-label="Buscar productos"></div>
+          <select id="categoryFilter" aria-label="Filtrar por categoría">
+            <option value="todos">Todas las categorías</option><option value="Audio">Audio</option><option value="Periféricos">Periféricos</option><option value="Almacenamiento">Almacenamiento</option><option value="Accesorios">Accesorios</option>
+          </select>
+        </div>
+        <div class="product-grid" id="productGrid">
+          <article class="product" data-category="Audio" data-search="audífonos inalámbricos cancelación ruido bluetooth audio">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85" alt="Audífonos de diadema" loading="lazy">
+            <div class="product-body"><span class="tag">Audio</span><h3>Audífonos inalámbricos</h3><p>Opción de audio personal para escuchar música, contenido y participar en videollamadas.</p><button class="btn btn-gold details-btn" data-title="Audífonos inalámbricos" data-description="Categoría: Audio. Uso principal: escuchar música, contenido multimedia y atender llamadas. Antes de elegir un modelo, conviene revisar autonomía, comodidad, tipo de conexión y compatibilidad.">Ver características</button></div>
+          </article>
+          <article class="product" data-category="Periféricos" data-search="teclado mecánico rgb computadora periférico">
+            <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=85" alt="Teclado de computadora" loading="lazy">
+            <div class="product-body"><span class="tag">Periféricos</span><h3>Teclado para computadora</h3><p>Dispositivo de entrada para escribir, trabajar, estudiar y controlar aplicaciones.</p><button class="btn btn-gold details-btn" data-title="Teclado para computadora" data-description="Categoría: Periféricos. Uso principal: introducir texto y comandos. Al comparar modelos, revisa distribución de teclas, conexión, tamaño, tipo de interruptor y compatibilidad.">Ver características</button></div>
+          </article>
+          <article class="product" data-category="Periféricos" data-search="mouse ratón inalámbrico ergonómico computadora">
+            <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=900&q=85" alt="Mouse de computadora" loading="lazy">
+            <div class="product-body"><span class="tag">Periféricos</span><h3>Mouse inalámbrico</h3><p>Herramienta de navegación para seleccionar, desplazarse e interactuar con la computadora.</p><button class="btn btn-gold details-btn" data-title="Mouse inalámbrico" data-description="Categoría: Periféricos. Uso principal: controlar el cursor. Para seleccionar uno, considera ergonomía, sensibilidad, autonomía, número de botones y tipo de conexión.">Ver características</button></div>
+          </article>
+          <article class="product" data-category="Almacenamiento" data-search="unidad ssd externo almacenamiento archivos datos">
+            <img src="https://images.unsplash.com/photo-1597872200969-2b65d8b5f1e1?auto=format&fit=crop&w=900&q=85" alt="Unidad de almacenamiento para computadora" loading="lazy">
+            <div class="product-body"><span class="tag">Almacenamiento</span><h3>Unidad de almacenamiento</h3><p>Alternativa para respaldar, transportar y organizar documentos y archivos digitales.</p><button class="btn btn-gold details-btn" data-title="Unidad de almacenamiento" data-description="Categoría: Almacenamiento. Uso principal: conservar y transferir archivos. Revisa capacidad, velocidad de lectura y escritura, interfaz y compatibilidad con tus equipos.">Ver características</button></div>
+          </article>
+          <article class="product" data-category="Accesorios" data-search="hub usb c adaptador puertos conectividad">
+            <img src="https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=900&q=85" alt="Adaptador y accesorios de conectividad" loading="lazy">
+            <div class="product-body"><span class="tag">Accesorios</span><h3>Adaptador multipuerto</h3><p>Complemento para ampliar las opciones de conexión de equipos compatibles.</p><button class="btn btn-gold details-btn" data-title="Adaptador multipuerto" data-description="Categoría: Accesorios. Uso principal: ampliar conexiones disponibles. Comprueba el tipo de puerto, las salidas incluidas, la resolución admitida y la compatibilidad del dispositivo.">Ver características</button></div>
+          </article>
+          <article class="product" data-category="Audio" data-search="micrófono usb condensador grabación audio">
+            <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=85" alt="Micrófono para grabación de audio" loading="lazy">
+            <div class="product-body"><span class="tag">Audio</span><h3>Micrófono USB</h3><p>Equipo para grabar voz, participar en reuniones y producir contenido digital.</p><button class="btn btn-gold details-btn" data-title="Micrófono USB" data-description="Categoría: Audio. Uso principal: capturar voz y sonido. Antes de elegir, revisa patrón de captación, conexión, controles, compatibilidad y accesorios incluidos.">Ver características</button></div>
+          </article>
+        </div>
+        <div class="empty" id="emptyState">No se encontraron productos con esos términos.</div>
+        <p class="smallprint">Nota académica: las fichas son descriptivas y no representan inventario, precios ni disponibilidad comercial confirmados.</p>
+      </div>
+    </section>
+
+    <section class="database" id="base-datos">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Organización de información</span><h2>Registro del catálogo</h2><p>Ejemplo de cómo una base de datos puede ordenar los artículos mediante identificadores, categorías y descripciones.</p></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Producto</th><th>Categoría</th><th>Uso principal</th></tr></thead>
+            <tbody>
+              <tr><td>TS-001</td><td>Audífonos inalámbricos</td><td>Audio</td><td>Reproducción de sonido</td></tr>
+              <tr><td>TS-002</td><td>Teclado para computadora</td><td>Periféricos</td><td>Entrada de texto</td></tr>
+              <tr><td>TS-003</td><td>Mouse inalámbrico</td><td>Periféricos</td><td>Control del cursor</td></tr>
+              <tr><td>TS-004</td><td>Unidad de almacenamiento</td><td>Almacenamiento</td><td>Respaldo de archivos</td></tr>
+              <tr><td>TS-005</td><td>Adaptador multipuerto</td><td>Accesorios</td><td>Ampliación de conexiones</td></tr>
+              <tr><td>TS-006</td><td>Micrófono USB</td><td>Audio</td><td>Captura de voz</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Esta tabla es una muestra de organización de datos dentro de la página; no está conectada a un servidor ni almacena compras.</p>
+      </div>
+    </section>
+
+    <section id="recursos">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Aprende y conoce</span><h2>Recursos audiovisuales</h2><p>Videos relacionados con periféricos y tecnología. Puedes reproducirlos directamente desde esta sección.</p></div>
+        <div class="media-grid">
+          <article class="video-card">
+            <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/g3PUd30Pgjg" title="Reseña del mouse Logitech MX Master 3S" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+            <div class="video-copy"><h3>Reseña de un mouse inalámbrico</h3><p>Video de análisis y experiencia de uso del Logitech MX Master 3S, útil para conocer características de un periférico.</p></div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/_ZhCWpHUx5Y" title="Teclado Logitech MX Mechanical y mouse MX Master 3S" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+            <div class="video-copy"><h3>Teclado y mouse para productividad</h3><p>Presentación de un conjunto de periféricos y sus funciones para el trabajo diario.</p></div>
+          </article>
+        </div>
+        <p class="smallprint">Los videos pertenecen a sus respectivos creadores y se muestran mediante el reproductor incrustado de YouTube. Si el propietario restringe la reproducción externa, utiliza la opción de abrir el video en YouTube.</p>
+      </div>
+    </section>
+
+    <section class="categories" id="herramientas">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Información complementaria</span><h2>Herramientas y recursos web</h2><p>Fuentes para consultar información técnica y aprender sobre el desarrollo de sitios web.</p></div>
+        <div class="resource-grid">
+          <article class="resource"><h3>MDN Web Docs</h3><p>Documentación y guías para aprender HTML, CSS y JavaScript.</p><a href="https://developer.mozilla.org/es/" target="_blank" rel="noopener noreferrer">Consultar MDN ↗</a></article>
+          <article class="resource"><h3>Google Sites</h3><p>Plataforma en línea para crear y publicar sitios web sin programar.</p><a href="https://sites.google.com/" target="_blank" rel="noopener noreferrer">Visitar Google Sites ↗</a></article>
+          <article class="resource"><h3>Logitech</h3><p>Información del fabricante sobre periféricos, especificaciones y soporte.</p><a href="https://www.logitech.com/es-mx" target="_blank" rel="noopener noreferrer">Visitar Logitech ↗</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="glossary" id="glosario">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Conceptos del sitio web</span><h2>Glosario digital</h2><p>Definiciones breves de conceptos utilizados en la estructura y funcionamiento de esta página.</p></div>
+        <div class="glossary-grid">
+          <article class="term"><b>Página web</b><p>Documento digital que puede mostrar texto, imágenes, enlaces y otros recursos desde un navegador.</p></article>
+          <article class="term"><b>HTML</b><p>Lenguaje de marcado que organiza la estructura y el contenido de una página.</p></article>
+          <article class="term"><b>CSS</b><p>Lenguaje de estilos que define la apariencia, los colores y la distribución visual.</p></article>
+          <article class="term"><b>JavaScript</b><p>Lenguaje de programación que permite agregar interacciones y comportamientos dinámicos.</p></article>
+          <article class="term"><b>Interfaz de usuario</b><p>Conjunto de elementos con los que una persona interactúa al utilizar un sitio.</p></article>
+          <article class="term"><b>Base de datos</b><p>Conjunto organizado de información que permite almacenar y consultar registros.</p></article>
+          <article class="term"><b>Multimedia</b><p>Integración de recursos como imágenes, audio, video y texto.</p></article>
+          <article class="term"><b>Hipervínculo</b><p>Elemento que dirige a otra página, sección o recurso mediante un enlace.</p></article>
+          <article class="term"><b>Diseño responsivo</b><p>Adaptación de la presentación de un sitio a diferentes tamaños de pantalla.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="informacion-academica" class="categories">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Contexto académico</span><h2>Información del proyecto</h2><p>Datos de identificación del trabajo académico.</p></div>
+        <div class="resource-grid">
+          <article class="resource"><h3>Institución</h3><p>Universidad Autónoma de Nuevo León (UANL)<br>Facultad de Ciencias de la Comunicación</p></article>
+          <article class="resource"><h3>Unidad de aprendizaje</h3><p>Recursos Digitales<br>Licenciatura en Mercadotecnia</p></article>
+          <article class="resource"><h3>Proyecto</h3><p>Proyecto Integrador de Aprendizaje (PIA)<br>TechStore MTY</p></article>
+        </div>
+        <p class="smallprint" style="text-align:center;margin-top:18px">Trabajo académico. La información de productos se presenta con fines descriptivos y educativos.</p>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <div class="contact-box">
+          <div><h2>Explora TechStore MTY</h2><p>Conoce las categorías, consulta las fichas y descubre recursos relacionados con la tecnología.</p></div>
+          <a class="btn btn-gold" href="#catalogo">Volver al catálogo ↑</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div><strong>TECHSTORE MTY</strong><br><span class="smallprint" style="color:#9fb4ca">Proyecto académico · Monterrey, Nuevo León</span></div>
+      <div class="footer-links"><a href="#inicio">Inicio</a><a href="#catalogo">Catálogo</a><a href="#recursos">Videos</a><a href="#glosario">Glosario</a></div>
+      <div class="smallprint" style="color:#9fb4ca">© <span id="year"></span> TechStore MTY</div>
+    </div>
+  </footer>
+
+  <div class="modal" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card"><button class="close" id="closeModal" aria-label="Cerrar">×</button><h3 id="modalTitle">Producto</h3><p id="modalDescription"></p><button class="btn btn-gold" id="modalDone">Entendido</button></div>
+  </div>
+  <button class="to-top" id="toTop" aria-label="Volver arriba">↑</button>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    const searchInput = document.getElementById('searchInput');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const products = [...document.querySelectorAll('.product')];
+    const emptyState = document.getElementById('emptyState');
+    function filterProducts() {
+      const query = searchInput.value.trim().toLocaleLowerCase('es');
+      const category = categoryFilter.value;
+      let visible = 0;
+      products.forEach(product => {
+        const matchesText = (product.dataset.search + ' ' + product.innerText).toLocaleLowerCase('es').includes(query);
+        const matchesCategory = category === 'todos' || product.dataset.category === category;
+        const show = matchesText && matchesCategory;
+        product.style.display = show ? 'flex' : 'none';
+        if (show) visible++;
+      });
+      emptyState.style.display = visible ? 'none' : 'block';
+    }
+    searchInput.addEventListener('input', filterProducts);
+    categoryFilter.addEventListener('change', filterProducts);
+
+    const modal = document.getElementById('detailsModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDescription = document.getElementById('modalDescription');
+    function closeModal(){ modal.classList.remove('show'); }
+    document.querySelectorAll('.details-btn').forEach(button => button.addEventListener('click', () => {
+      modalTitle.textContent = button.dataset.title;
+      modalDescription.textContent = button.dataset.description;
+      modal.classList.add('show');
+    }));
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    document.getElementById('modalDone').addEventListener('click', closeModal);
+    modal.addEventListener('click', event => { if(event.target === modal) closeModal(); });
+    document.addEventListener('keydown', event => { if(event.key === 'Escape') closeModal(); });
+
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', () => toTop.classList.toggle('visible', window.scrollY > 450));
+    toTop.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
